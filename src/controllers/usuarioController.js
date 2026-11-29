@@ -13,9 +13,9 @@ function autenticar(req, res) {
             .then(
                 function (resultadoAutenticar) {
                     if (resultadoAutenticar.length == 1) {
-                        var guardado = resultadoAutenticar[0].senha;
+                        var senhaBanco = resultadoAutenticar[0].senha;
 
-                        if (senha == guardado) {
+                        if (senha == senhaBanco) {
                             res.json({
                                 idCadastro: resultadoAutenticar[0].idCadastro,
                                 nome: resultadoAutenticar[0].nome,

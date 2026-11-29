@@ -1,4 +1,3 @@
-
 const historicoAviso = document.getElementById("historico-aviso");
 const historicoLista = document.getElementById("history-lista");
 

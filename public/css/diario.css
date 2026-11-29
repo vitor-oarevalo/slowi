@@ -691,6 +691,10 @@
     color: #3d3a4f;
 }
 
+#kpi3-nota {
+    border: none;
+}
+
 .kpi-sem-linha {
     border-top: none;
     padding-top: 0;

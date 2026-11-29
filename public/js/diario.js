@@ -97,6 +97,11 @@ function preencherFormulario(item) {
     });
 }
 
+function iniciarData() {
+    data.value = agoraLocal();
+    data.disabled = true;
+}
+
 function carregarParaEdicao() {
     botaoSalvar.disabled = true;
 
@@ -137,15 +142,9 @@ function carregarParaEdicao() {
         });
 }
 
-
 function agoraLocal() {
     const d = new Date();
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
-function iniciarData() {
-    data.value = agoraLocal();
-    data.disabled = true;
 }
 
 function atualizarContador() {
