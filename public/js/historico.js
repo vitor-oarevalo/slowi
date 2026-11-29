@@ -1,5 +1,5 @@
-const historicoAviso = document.getElementById("historico-aviso");
-const historicoLista = document.getElementById("history-lista");
+const historicoAviso = document.querySelector("#historico-aviso");
+const historicoLista = document.querySelector("#history-lista");
 
 function criar(tag, classe, conteudo) {
     const el = document.createElement(tag);
@@ -22,7 +22,6 @@ function criarIconeLapis() {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("aria-hidden", "true");
 
     const caminho = document.createElementNS(ns, "path");
     caminho.setAttribute("d", "M4 20h4L19 9l-4-4L4 16z");
@@ -34,11 +33,9 @@ function criarIconeLapis() {
 function criarBotaoExcluir(card, item) {
     const botao = criar("button", "botao-excluir");
     botao.type = "button";
-    botao.setAttribute("aria-label", "Excluir este registro");
 
     const icone = criar("img", "delete-btn");
     icone.src = "../assets/icon/trash.png";
-    icone.alt = "";
     botao.appendChild(icone);
 
     botao.addEventListener("click", function () {
@@ -87,15 +84,15 @@ function criarCard(item) {
     emocao.style.backgroundColor = "#" + item.corEmocao;
 
     if (item.emocao === "Sobrecarga") {
-        emocao.classList.add("sobrecarga");
+        emocao.classList.add("texto-branco");
     } else if (item.emocao === "Calma") {
-        emocao.classList.add("calma");
+        emocao.classList.add("texto-branco");
     } else if (item.emocao === "Ansiedade") {
-        emocao.classList.add("ansiedade");
+        emocao.classList.add("texto-branco");
     } else if (item.emocao === "Tristeza") {
-        emocao.classList.add("tristeza");
+        emocao.classList.add("texto-branco");
     } else if (item.emocao === "Raiva") {
-        emocao.classList.add("raiva");
+        emocao.classList.add("texto-branco");
     } 
     
     topo.appendChild(emocao);
@@ -103,7 +100,6 @@ function criarCard(item) {
     card.appendChild(topo);
 
     const intensidade = criar("div", "history-intensidade");
-    intensidade.setAttribute("aria-label", `Intensidade ${item.intensidade} de 5`);
 
     for (let i = 1; i <= 5; i++) {
         intensidade.appendChild(criar("span", i <= item.intensidade ? "ponto ativo" : "ponto"));
@@ -130,7 +126,6 @@ function criarCard(item) {
 
         const linkEditar = criar("a", "link-editar");
         linkEditar.href = "diario.html?editar=" + item.idDiarioEmocional;
-        linkEditar.setAttribute("aria-label", "Editar este registro");
         linkEditar.appendChild(criarIconeLapis());
 
         acoes.appendChild(linkEditar);

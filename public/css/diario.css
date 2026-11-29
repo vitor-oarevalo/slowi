@@ -705,6 +705,6 @@
     color: var(--kpi-destaque);
 }
 
-.sobrecarga, .calma, .ansiedade, .tristeza, .raiva {
+.texto-branco {
     color: #FFF;
 }
