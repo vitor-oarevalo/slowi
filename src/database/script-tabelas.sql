@@ -80,12 +80,3 @@ CREATE TABLE registroEtiqueta (
         FOREIGN KEY (fkEtiqueta)
         REFERENCES etiqueta(idEtiqueta)
 );
-
-
-SELECT * FROM diarioEmocional;
-SELECT idDiarioEmocional, Cadastro_idCadastro FROM diarioEmocional;
-SELECT * FROM cadastro;
-SELECT * FROM emocao;
-SELECT * FROM etiqueta;
-
-SELECT * FROM registroEtiqueta;
